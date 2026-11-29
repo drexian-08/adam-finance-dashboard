@@ -3087,3 +3087,114 @@ html[data-theme="dark-glass"] .personalisation-overlay{background:rgba(2,8,18,.3
 @media(min-width:700px){
  .tabs{bottom:22px!important}
 }
+
+
+/* ===== Liquid Glass Kit: exact tokens from Sipe Pitih ===== */
+:root{
+ color-scheme:light;
+ --ink:#111c44;--mut:#6b7794;--bl:#2f6df6;
+ --glass:linear-gradient(135deg,#ffffffb8,#ffffff5c);
+ --gline:#ffffffb3;
+ --gsh:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff4d,0 10px 30px #2f4fb02e;
+ --bgx:
+  radial-gradient(280px 280px at 10% 80px,#7fb0ff70,transparent),
+  radial-gradient(320px 320px at 100% 340px,#c4a8ff5c,transparent),
+  radial-gradient(300px 300px at 0% 640px,#7ee7b15c,transparent),
+  radial-gradient(320px 320px at 100% 940px,#ffd08a4d,transparent),
+  linear-gradient(#f5f8ff,#edf2ff);
+}
+.dk{
+ color-scheme:dark;
+ --ink:#e8edff;--mut:#9aa6c8;
+ --glass:linear-gradient(135deg,#ffffff24,#ffffff0d);
+ --gline:#ffffff2e;
+ --gsh:inset 0 1px 0 #ffffff29,0 10px 30px #00000059;
+ --bgx:
+  radial-gradient(280px 280px at 10% 80px,#2f6df64d,transparent),
+  radial-gradient(320px 320px at 100% 340px,#8b5cf63d,transparent),
+  radial-gradient(300px 300px at 0% 640px,#22b5732e,transparent),
+  linear-gradient(#0f1530,#0a0f20);
+}
+body{background:var(--bgx)!important;color:var(--ink)!important}
+
+/* Main navigation and header controls */
+.tabs.glass{
+ background:var(--glass)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+ backdrop-filter:blur(20px) saturate(180%)!important;
+ border:1px solid var(--gline)!important;
+ box-shadow:var(--gsh)!important;
+}
+#personalisationOpenTop.glass{
+ background:var(--glass)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+ backdrop-filter:blur(20px) saturate(180%)!important;
+ border:1px solid var(--gline)!important;
+ box-shadow:var(--gsh)!important;
+}
+.tabs .glass-chip{
+ -webkit-backdrop-filter:blur(10px) saturate(170%)!important;
+ backdrop-filter:blur(10px) saturate(170%)!important;
+ border:1px solid #ffffff59!important;
+ box-shadow:inset 0 1px 0 #ffffff80!important;
+}
+.tabs button.active{
+ background:rgba(47,109,246,.16)!important;
+ color:var(--bl)!important;
+ border-color:rgba(47,109,246,.22)!important;
+}
+
+/* Glass cards and translucent popup surfaces */
+.glass-card{
+ background:var(--glass)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(170%)!important;
+ backdrop-filter:blur(16px) saturate(170%)!important;
+ border:1px solid var(--gline)!important;
+ box-shadow:var(--gsh)!important;
+ border-radius:20px;
+}
+.modal-backdrop{
+ position:fixed;inset:0;z-index:10050;
+ background:#111c4459!important;
+ -webkit-backdrop-filter:blur(6px)!important;
+ backdrop-filter:blur(6px)!important;
+}
+#modal.modal-backdrop{display:none}
+#modal.modal-backdrop.show{display:flex}
+.personalisation-overlay.modal-backdrop{
+ display:flex;
+}
+.personalisation-overlay.modal-backdrop[hidden]{display:none!important}
+#modal .dialog.glass-card,.personalisation-dialog.glass-card{
+ color:var(--ink)!important;
+ background:var(--glass)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(170%)!important;
+ backdrop-filter:blur(16px) saturate(170%)!important;
+ border:1px solid var(--gline)!important;
+ box-shadow:var(--gsh)!important;
+}
+.glass-toast{
+ background:#111c44d9!important;
+ -webkit-backdrop-filter:blur(16px) saturate(160%)!important;
+ backdrop-filter:blur(16px) saturate(160%)!important;
+ border:1px solid #ffffff2e!important;
+ box-shadow:inset 0 1px 0 #ffffff38,0 10px 30px #111c4440!important;
+ color:#fff!important;
+}
+
+/* Existing theme selector drives the kit's dark token class. */
+html[data-theme="dark-premium"].dk body,
+html[data-theme="dark-glass"].dk body{background:var(--bgx)!important;color:var(--ink)!important}
+html.dk .tabs button{color:var(--ink)!important}
+html.dk .tabs button.active{background:rgba(47,109,246,.24)!important;color:#a9c8ff!important}
+html.dk .glass-card,html.dk #modal .dialog.glass-card{color:var(--ink)!important}
+
+/* Light mode uses the exact kit orb background. */
+html:not(.dk) body{background:var(--bgx)!important;color:var(--ink)!important}
+.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lite .glass,.lite .glass-card{background:#fff!important}
+.dk.lite .glass,.dk.lite .glass-card{background:#18213f!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:700px){
+ .tabs.glass{background:var(--glass)!important}
+}
