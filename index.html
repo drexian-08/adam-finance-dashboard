@@ -114,6 +114,72 @@ body{padding-bottom:145px!important}
 @media(max-width:520px){.tabs.glass{width:calc(100% - 20px)!important;bottom:calc(9px + env(safe-area-inset-bottom))!important;min-height:86px!important;padding:6px!important;gap:2px!important}.tabs.glass .glass-chip{min-height:72px!important;padding:7px 1px!important;gap:4px!important}.tabs.glass .glass-chip .tab-icon{width:24px!important;height:24px!important;flex-basis:24px!important}.tabs.glass .glass-chip .tab-label{font-size:11px!important;letter-spacing:-.25px}body{padding-bottom:125px!important}}
 @media(prefers-reduced-transparency:reduce){.tabs.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.9)!important}}
 
+
+/* ADAM LIQUID GLASS — KIT-ALIGNED
+   Kaca perlukan warna di belakang; elakkan clipping pada lapisan navigasi. */
+:root{
+  --bgx:
+    radial-gradient(280px 280px at 10% 80px,rgba(127,176,255,.44),transparent 72%),
+    radial-gradient(320px 320px at 100% 340px,rgba(196,168,255,.36),transparent 72%),
+    radial-gradient(300px 300px at 0% 640px,rgba(126,231,177,.36),transparent 72%),
+    radial-gradient(320px 320px at 100% 940px,rgba(255,208,138,.30),transparent 72%),
+    linear-gradient(145deg,#f5f8ff,#edf2ff);
+  --glass-fill:linear-gradient(135deg,#ffffffb8,#ffffff5c);
+  --glass-line:#ffffffb3;
+  --glass-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff4d,0 10px 30px #2f4fb02e;
+}
+html[data-theme="dark-premium"],html[data-theme="dark-glass"]{
+  --bgx:
+    radial-gradient(280px 280px at 10% 80px,rgba(47,109,246,.30),transparent 72%),
+    radial-gradient(320px 320px at 100% 340px,rgba(139,92,246,.24),transparent 72%),
+    radial-gradient(300px 300px at 0% 640px,rgba(34,181,115,.18),transparent 72%),
+    linear-gradient(145deg,#0f1530,#0a0f20);
+  --glass-fill:linear-gradient(135deg,#ffffff24,#ffffff0d);
+  --glass-line:#ffffff2e;
+  --glass-shadow:inset 0 1px 0 #ffffff29,0 10px 30px #00000059;
+}
+body{background:var(--bgx)!important;background-color:#edf2ff!important;background-attachment:fixed!important}
+html[data-theme="dark-premium"] body,html[data-theme="dark-glass"] body{background:var(--bgx)!important;background-color:#0f1530!important}
+.glass{
+  background:var(--glass-fill)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+  backdrop-filter:blur(20px) saturate(180%)!important;
+  border:1px solid var(--glass-line)!important;
+  box-shadow:var(--glass-shadow)!important;
+}
+.glass-card{
+  background:var(--glass-fill)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(170%)!important;
+  backdrop-filter:blur(16px) saturate(170%)!important;
+  border:1px solid var(--glass-line)!important;
+  box-shadow:var(--glass-shadow)!important;border-radius:20px;
+}
+.glass-chip{
+  -webkit-backdrop-filter:blur(10px) saturate(170%)!important;
+  backdrop-filter:blur(10px) saturate(170%)!important;
+  border:1px solid #ffffff59!important;box-shadow:inset 0 1px 0 #ffffff80!important;
+}
+/* Nav kekal pada kedudukan sedia ada; hanya bahan kacanya diubah. */
+.tabs.glass{
+  background:linear-gradient(135deg,#ffffffb8,#ffffff5c)!important;
+  background-image:linear-gradient(135deg,#ffffffb8,#ffffff5c)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+  backdrop-filter:blur(20px) saturate(180%)!important;
+  border:1px solid #ffffffb3!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff4d,0 10px 30px #2f4fb02e!important;
+  overflow:visible!important;
+}
+html[data-theme="dark-premium"] .tabs.glass,html[data-theme="dark-glass"] .tabs.glass{
+  background:linear-gradient(135deg,#ffffff24,#ffffff0d)!important;
+  background-image:linear-gradient(135deg,#ffffff24,#ffffff0d)!important;
+  border-color:#ffffff2e!important;box-shadow:inset 0 1px 0 #ffffff29,0 10px 30px #00000059!important;
+}
+.personalisation-overlay.modal-backdrop,.modal-backdrop{background:#111c4459!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
+.personalisation-dialog.glass-card{-webkit-backdrop-filter:blur(16px) saturate(170%)!important;backdrop-filter:blur(16px) saturate(170%)!important}
+html.lite .glass,html.lite .glass-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}
+html.lite[data-theme="dark-premium"] .glass,html.lite[data-theme="dark-premium"] .glass-card,html.lite[data-theme="dark-glass"] .glass,html.lite[data-theme="dark-glass"] .glass-card{background:#18213f!important}
+@media(prefers-reduced-transparency:reduce){.glass,.glass-card,.glass-chip,.tabs.glass,.modal-backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
 </style>
 <link rel="stylesheet" href="assets/glisse-liquid-glass.css?v=81">
 
