@@ -2996,3 +2996,94 @@ html[data-theme="dark-glass"] .quick-add{
 @media(prefers-reduced-motion:reduce){
  .chart-card .chart-wrap .wealth-point,.chart-card .chart-switch button{transition:none!important}
 }
+
+
+/* Phase 52.39 — SIPE PITIH reference liquid-glass navigation and translucent popups. */
+:root{
+ --adam-glass-fill:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.34));
+ --adam-glass-line:rgba(255,255,255,.78);
+ --adam-glass-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.28),0 12px 34px rgba(25,48,86,.16);
+}
+.tabs{
+ position:fixed!important;left:50%!important;right:auto!important;bottom:12px!important;
+ transform:translateX(-50%)!important;width:min(440px,calc(100% - 24px))!important;
+ display:flex!important;justify-content:space-around!important;align-items:center!important;
+ gap:4px!important;padding:6px 7px calc(6px + env(safe-area-inset-bottom,0px))!important;
+ border:1px solid var(--adam-glass-line)!important;border-radius:32px!important;
+ background:var(--adam-glass-fill)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+ backdrop-filter:blur(20px) saturate(180%)!important;
+ box-shadow:var(--adam-glass-shadow)!important;
+ z-index:1000!important;isolation:isolate;
+}
+.tabs button{
+ flex:1 1 0!important;min-width:0!important;min-height:50px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:3px!important;padding:5px 2px!important;
+ border:1px solid transparent!important;border-radius:25px!important;
+ background:transparent!important;color:#52627a!important;
+ font-size:10px!important;font-weight:750!important;
+}
+.tabs button .tab-icon{font-size:19px!important;line-height:1.1}
+.tabs button .tab-label{font-size:9px!important;line-height:1.15;white-space:nowrap}
+.tabs button.active{
+ color:#2f6df6!important;
+ background:linear-gradient(180deg,rgba(47,109,246,.22),rgba(47,109,246,.10))!important;
+ border-color:rgba(47,109,246,.18)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.86),inset 0 0 0 1px rgba(47,109,246,.08)!important;
+}
+.quick-add{z-index:1001!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+.adam-toast{z-index:1002!important;bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
+
+/* Translucent glass modal: content behind the popup remains visible and softly blurred. */
+.modal{
+ background:rgba(17,28,68,.24)!important;
+ -webkit-backdrop-filter:blur(7px) saturate(150%)!important;
+ backdrop-filter:blur(7px) saturate(150%)!important;
+ z-index:1100!important;
+}
+.modal .dialog,.personalisation-dialog{
+ background:rgba(255,255,255,.68)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(180%)!important;
+ backdrop-filter:blur(24px) saturate(180%)!important;
+ border:1px solid rgba(255,255,255,.82)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 24px 70px rgba(17,28,68,.22)!important;
+}
+.modal .dialog{border-radius:26px!important}
+.personalisation-overlay{
+ background:rgba(17,28,68,.22)!important;
+ -webkit-backdrop-filter:blur(8px) saturate(155%)!important;
+ backdrop-filter:blur(8px) saturate(155%)!important;
+}
+.personalisation-dialog{border-radius:26px!important}
+html[data-theme="dark-premium"] .tabs,
+html[data-theme="dark-glass"] .tabs{
+ background:linear-gradient(135deg,rgba(27,39,58,.78),rgba(18,28,44,.52))!important;
+ border-color:rgba(255,255,255,.14)!important;
+ --adam-glass-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 34px rgba(0,0,0,.34);
+}
+html[data-theme="dark-premium"] .tabs button,
+html[data-theme="dark-glass"] .tabs button{color:#c6d2e4!important}
+html[data-theme="dark-premium"] .tabs button.active,
+html[data-theme="dark-glass"] .tabs button.active{color:#a9c8ff!important;background:rgba(83,139,230,.22)!important;border-color:rgba(139,180,255,.22)!important}
+html[data-theme="dark-premium"] .modal .dialog,
+html[data-theme="dark-glass"] .modal .dialog,
+html[data-theme="dark-premium"] .personalisation-dialog,
+html[data-theme="dark-glass"] .personalisation-dialog{
+ background:rgba(22,32,48,.72)!important;border-color:rgba(255,255,255,.16)!important;color:#eef4ff!important;
+}
+html[data-theme="dark-premium"] .modal,
+html[data-theme="dark-glass"] .modal,
+html[data-theme="dark-premium"] .personalisation-overlay,
+html[data-theme="dark-glass"] .personalisation-overlay{background:rgba(2,8,18,.34)!important}
+@media(prefers-reduced-transparency:reduce){
+ .tabs,.modal .dialog,.personalisation-dialog{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .modal,.personalisation-overlay{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .tabs{background:rgba(255,255,255,.94)!important}
+ .modal .dialog,.personalisation-dialog{background:rgba(255,255,255,.94)!important}
+}
+@media(min-width:700px){
+ .tabs{bottom:22px!important}
+}
