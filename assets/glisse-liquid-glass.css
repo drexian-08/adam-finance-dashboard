@@ -3279,3 +3279,43 @@ nav.tabs.glass>button.active{
 @media(min-width:700px){
  nav.tabs.glass{bottom:18px!important}
 }
+
+
+/* ADAM — Glisse Liquid Glass material control. */
+:root{--adam-glass-blur:20px;--adam-glass-tint-alpha:.547}
+.hero,.card,.card[id],.tabs,.dialog,.item,.allocation-legend-row,
+.calendar-day,.data-health,.chart-switch,.btn:not(.primary),.field,.glass,.glass-card,.glass-chip{
+  -webkit-backdrop-filter:blur(var(--adam-glass-blur,20px)) saturate(1.45)!important;
+  backdrop-filter:blur(var(--adam-glass-blur,20px)) saturate(1.45)!important;
+}
+.hero,.card,.card[id],.tabs,.dialog,.item,.allocation-legend-row,.calendar-day{
+  background:linear-gradient(145deg,
+    rgba(255,255,255,var(--adam-glass-tint-alpha,.547)) 0%,
+    rgba(255,255,255,calc(var(--adam-glass-tint-alpha,.547)*.72)) 52%,
+    rgba(242,249,229,calc(var(--adam-glass-tint-alpha,.547)*.66)) 100%)!important;
+}
+.item,.allocation-legend-row{
+  background:linear-gradient(135deg,rgba(255,255,255,var(--adam-glass-tint-alpha,.547)),
+    rgba(247,251,239,calc(var(--adam-glass-tint-alpha,.547)*.72)))!important;
+}
+.tabs{background:rgba(248,251,242,var(--adam-glass-tint-alpha,.547))!important}
+.dialog{background:rgba(250,252,246,var(--adam-glass-tint-alpha,.547))!important}
+.field{background:rgba(255,255,255,calc(var(--adam-glass-tint-alpha,.547)*.76))!important}
+.btn:not(.primary){background:rgba(255,255,255,calc(var(--adam-glass-tint-alpha,.547)*.9))!important}
+html[data-theme="dark-premium"] .hero,html[data-theme="dark-premium"] .card,
+html[data-theme="dark-premium"] .card[id],html[data-theme="dark-premium"] .tabs,
+html[data-theme="dark-glass"] .hero,html[data-theme="dark-glass"] .card,
+html[data-theme="dark-glass"] .card[id],html[data-theme="dark-glass"] .tabs{
+  background:linear-gradient(145deg,rgba(18,29,48,var(--adam-glass-tint-alpha,.547)),
+    rgba(25,40,61,calc(var(--adam-glass-tint-alpha,.547)*.72)))!important;
+}
+html[data-theme="dark-premium"] .dialog,html[data-theme="dark-glass"] .dialog{
+  background:rgba(18,29,48,var(--adam-glass-tint-alpha,.547))!important;
+}
+@media(max-width:700px){
+  .hero,.card,.card[id],.tabs,.dialog,.item,.allocation-legend-row,
+  .calendar-day,.data-health,.chart-switch,.btn:not(.primary),.field,.glass,.glass-card,.glass-chip{
+    -webkit-backdrop-filter:blur(var(--adam-glass-blur,20px)) saturate(1.45)!important;
+    backdrop-filter:blur(var(--adam-glass-blur,20px)) saturate(1.45)!important;
+  }
+}
