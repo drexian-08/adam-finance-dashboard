@@ -12,7 +12,7 @@
 /* Performance-first: disable expensive glass filters on low-power/mobile browsers */
 .hero,.card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .hero{animation:none!important}.hero:after{display:none!important}
-body{background-image:none!important;background-color:#fff!important}
+body{background:var(--bgx)!important;color:var(--ink)!important}
 html[data-theme="dark-premium"] body{background-image:radial-gradient(ellipse at 12% 0%,rgba(52,75,103,.25),transparent 38%),linear-gradient(145deg,#0d1118,#151d28 58%,#10151d)!important;background-color:#10151d!important}
 html[data-theme="dark-glass"] body{background-image:radial-gradient(ellipse at 8% 2%,rgba(83,139,125,.2),transparent 36%),radial-gradient(ellipse at 94% 18%,rgba(83,103,166,.22),transparent 38%),linear-gradient(145deg,#101820,#17232d 55%,#111923)!important;background-color:#101820!important}
 
@@ -103,11 +103,11 @@ html[data-accent] input:focus,html[data-accent] select:focus,html[data-accent] t
 html[data-accent] .accent-option.is-selected{background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
 .preference-fields{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}.preference-fields label{display:grid;gap:7px;font-size:12px;font-weight:650}.preference-fields .field{min-width:0}.fx-rate-panel{padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(127,145,125,.07);margin-top:12px}.fx-rate-panel .row{align-items:center}.fx-rate-panel .small{line-height:1.5}.fx-rate-panel .hint{margin-bottom:0}@media(min-width:620px){.preference-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.preference-fields label:first-child{grid-column:1/-1}} 
 </style>
-<link rel="stylesheet" href="assets/glisse-liquid-glass.css?v=80">
+<link rel="stylesheet" href="assets/glisse-liquid-glass.css?v=81">
 
 </head>
 <body><main class="wrap">
-<header class="top" id="home"><div class="brand">ADAM / PRIVATE FINANCE</div><div style="display:flex;align-items:center;gap:12px"><button class="btn" id="personalisationOpenTop" type="button">⚙ Personalisation</button><div class="date" id="today"></div></div></header>
+<header class="top" id="home"><div class="brand">ADAM / PRIVATE FINANCE</div><div style="display:flex;align-items:center;gap:12px"><button class="btn glass glass-chip" id="personalisationOpenTop" type="button">⚙ Personalisation</button><div class="date" id="today"></div></div></header>
 <section class="hero"><div class="brand">YOUR MONEY, YOUR PACE</div><div class="hello">Hi Mr. <span id="accountDisplayName">ADAM.</span></div><div class="sub">Sikit demi sedikit, lama-lama jadi bukit.</div><div class="balance-label">Jumlah kekayaan bersih</div><div class="balance" id="netWorth">RM 0.00</div><div class="hero-foot"><span>↑ Aset <b id="assetsMini">RM 0.00</b></span><span>↓ Hutang <b id="debtMini">RM 0.00</b></span></div></section>
 <section class="section"><h2>Kesihatan kewangan</h2><span class="small">Skor anggaran / 100</span></section>
 <article class="card" id="healthScoreCard">
@@ -410,10 +410,10 @@ html[data-accent] .accent-option.is-selected{background:color-mix(in srgb,var(--
   </button>
 </div>
 <button class="quick-add" id="quickAdd" type="button" aria-label="Tambah transaksi">＋ <span>Rekod</span></button>
-<nav class="tabs" aria-label="Navigasi utama"><button class="active" data-tab="home" aria-current="location"><span class="tab-icon" aria-hidden="true">⌂</span><span class="tab-label">Utama</span></button><button data-tab="calendarSection"><span class="tab-icon" aria-hidden="true">▦</span><span class="tab-label">Kalendar</span></button><button data-tab="transactionsSection"><span class="tab-icon" aria-hidden="true">▤</span><span class="tab-label">Rekod</span></button><button data-tab="budgetViewPage"><span class="tab-icon" aria-hidden="true">◷</span><span class="tab-label">Bajet</span></button><button data-tab="insights"><span class="tab-icon" aria-hidden="true">⌁</span><span class="tab-label">Analisis</span></button><button data-tab="tools"><span class="tab-icon" aria-hidden="true">⚙</span><span class="tab-label">Tools</span></button></nav>
+<nav class="tabs glass" aria-label="Navigasi utama"><button class="glass-chip active" data-tab="home" aria-current="location"><span class="tab-icon" aria-hidden="true">⌂</span><span class="tab-label">Utama</span></button><button class="glass-chip" data-tab="calendarSection"><span class="tab-icon" aria-hidden="true">▦</span><span class="tab-label">Kalendar</span></button><button class="glass-chip" data-tab="transactionsSection"><span class="tab-icon" aria-hidden="true">▤</span><span class="tab-label">Rekod</span></button><button class="glass-chip" data-tab="budgetViewPage"><span class="tab-icon" aria-hidden="true">◷</span><span class="tab-label">Bajet</span></button><button class="glass-chip" data-tab="insights"><span class="tab-icon" aria-hidden="true">⌁</span><span class="tab-label">Analisis</span></button><button class="glass-chip" data-tab="tools"><span class="tab-icon" aria-hidden="true">⚙</span><span class="tab-label">Tools</span></button></nav>
 
-<div class="personalisation-overlay" id="personalisationOverlay" hidden>
- <section class="personalisation-dialog" role="dialog" aria-modal="true" aria-labelledby="personalisationTitle">
+<div class="personalisation-overlay modal-backdrop" id="personalisationOverlay" hidden>
+ <section class="personalisation-dialog glass-card" role="dialog" aria-modal="true" aria-labelledby="personalisationTitle">
   <header class="personalisation-head"><div><div class="small">ADAM / SETTINGS</div><h2 id="personalisationTitle">Personalisation Centre</h2><p class="small">Sesuaikan dashboard mengikut citarasa anda.</p></div><button class="btn" id="personalisationClose" type="button" aria-label="Tutup">✕</button></header>
   <div class="personalisation-sections">
    <article class="personalisation-section personalisation-appearance"><h3>Appearance</h3><p class="small">Pilih tema dashboard. Perubahan dipaparkan serta-merta.</p>
@@ -472,8 +472,8 @@ html[data-accent] .accent-option.is-selected{background:color-mix(in srgb,var(--
   </div>
   <footer class="personalisation-foot"><span class="small">Tetapan disimpan berasingan daripada data kewangan.</span><button class="btn" id="personalisationDone" type="button">Selesai</button></footer>
  </section>
-</div>\n<div id="adamToast" class="adam-toast" role="status" aria-live="polite" aria-atomic="true"></div>
-<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Tambah rekod</h2><form id="modalForm" class="formgrid"></form><div class="dialog-actions"><button class="btn" type="button" onclick="closeModal()">Batal</button><button class="btn primary" type="button" id="saveModal">Simpan</button></div></div></div>
+</div>\n<div id="adamToast" class="adam-toast glass-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="modal modal-backdrop" id="modal"><div class="dialog glass-card"><h2 id="modalTitle">Tambah rekod</h2><form id="modalForm" class="formgrid"></form><div class="dialog-actions"><button class="btn" type="button" onclick="closeModal()">Batal</button><button class="btn primary" type="button" id="saveModal">Simpan</button></div></div></div>
 <script>
 
 /* ADAM SVG icon system: replaces decorative emoji in initial and dynamically rendered UI. */
@@ -1756,4 +1756,24 @@ const restoreButton=document.getElementById('adRecoveryRestore');if(restoreButto
 })();
 </script>
 
+
+<script>
+/* Sipe Pitih Liquid Glass Kit: bind dark token to ADAM's existing theme and auto lite mode. */
+(()=>{
+ const root=document.documentElement;
+ const syncTheme=()=>root.classList.toggle('dk',root.dataset.theme==='dark-premium'||root.dataset.theme==='dark-glass');
+ syncTheme();
+ new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+ function applyLite(mode){
+  try{localStorage.setItem('lite',mode)}catch(e){}
+  if(mode==='on'){root.classList.add('lite');return}
+  if(mode==='off'){root.classList.remove('lite');return}
+  const ds=[];let last=0;
+  if(!window.requestAnimationFrame){root.classList.add('lite');return}
+  (function f(t){if(last)ds.push(t-last);last=t;if(ds.length<75)requestAnimationFrame(f);else{ds.sort((a,b)=>a-b);root.classList.toggle('lite',ds[ds.length>>1]>28)}})(0);
+ }
+ let lite='auto';try{lite=localStorage.getItem('lite')||'auto'}catch(e){}
+ applyLite(lite);
+})();
+</script>
 </body></html>
