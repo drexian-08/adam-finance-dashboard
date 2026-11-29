@@ -261,7 +261,18 @@ body{padding-bottom:145px!important}
 <div class="calendar-detail"><h3 id="calendarSelectedLabel">Transaksi hari ini</h3><div id="calendarTransactions"><div class="empty">Pilih tarikh untuk melihat transaksi.</div></div><div class="actions"><button class="btn primary" type="button" id="calendarAddTransaction">＋ Tambah transaksi pada tarikh ini</button></div></div>
 <p class="hint">Titik hijau menandakan pendapatan, titik merah menandakan perbelanjaan. Pilih mana-mana tarikh untuk melihat rekod hari tersebut.</p>
 </article>
-<section class="section" id="transactionsSection"><h2>Aktiviti kewangan</h2><button class="btn primary" id="addTransactionBtn" type="button">＋ Tambah rekod</button></section>
+<section class="section" id="transactionsSection"><div><h2>Aktiviti kewangan</h2><span class="small">Import penyata bank atau tambah rekod manual</span></div><div class="actions"><button class="btn" id="bankStatementImportBtn" type="button">⇧ Import penyata</button><button class="btn primary" id="addTransactionBtn" type="button">＋ Tambah rekod</button></div></section>
+<input id="bankStatementFile" type="file" accept=".csv,text/csv" hidden>
+<div id="bankImportReview" class="card" hidden style="margin-bottom:14px">
+ <div class="row" style="align-items:flex-start"><div><h3>Semakan penyata Bank Islam</h3><p class="small" id="bankImportSummary">Semak transaksi sebelum disimpan.</p></div><button class="btn" id="bankImportCancel" type="button">Tutup</button></div>
+ <div class="formgrid" style="margin:12px 0">
+  <div><div class="small">Duit masuk</div><strong class="mint" id="bankImportIncome">RM0.00</strong></div><div><div class="small">Duit keluar</div><strong class="red" id="bankImportExpense">RM0.00</strong></div>
+  <div><div class="small">Transaksi baharu</div><strong id="bankImportCount">0</strong></div><div><div class="small">Pendua diabaikan</div><strong id="bankImportDuplicates">0</strong></div>
+ </div>
+ <div class="small" style="margin-bottom:8px">Pratonton transaksi</div><div id="bankImportRows" style="max-height:340px;overflow:auto"></div>
+ <p class="hint">Data hanya ditambah selepas kau tekan “Sahkan import”. Transaksi pendua berdasarkan rujukan Bank Islam akan diabaikan.</p>
+ <div class="actions"><button class="btn" id="bankImportCancelBottom" type="button">Batal</button><button class="btn primary" id="bankImportConfirm" type="button">Sahkan import</button></div>
+</div>
 <article class="card"><input class="field search" id="txSearch" placeholder="Cari transaksi atau kategori…" oninput="renderTransactions()"><div class="list" id="transactions"><div class="empty">Belum ada transaksi. Tambah rekod pertama kau.</div></div></article>
 <div class="view" id="budgetViewPage"><section class="section"><h2>Smart Budget Planner</h2><span class="small">Bajet ikut kategori</span></section><article class="card"><h3>Had keseluruhan bulanan (RM)</h3><input class="field" id="budgetInput" type="number" min="0" step="0.01" value="200"><div class="progress"><i id="budgetProgress"></i></div><div class="small" id="budgetProgressText">0% digunakan</div><div class="actions"><button class="btn primary" onclick="saveBudget()">Simpan bajet keseluruhan</button></div></article><article class="card" style="margin-top:12px"><h3>＋ Tetapkan bajet kategori</h3><div class="formgrid"><label>Kategori<select class="field" id="budgetCategory"><option value="">Pilih kategori</option></select></label><label>Had bulanan (RM)<input class="field" id="budgetCategoryAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Contoh: 300"></label></div><div class="actions"><button class="btn primary" type="button" id="saveCategoryBudget">Simpan bajet kategori</button></div><div id="categoryBudgetList" class="list" style="margin-top:14px"><div class="empty">Belum ada bajet kategori.</div></div><p class="hint">Kategori akan muncul secara automatik daripada rekod perbelanjaan. Tetapkan had untuk setiap kategori dan pantau baki bulan semasa.</p></article></div>
 <section class="section" id="insights"><h2>Analisis perbelanjaan</h2><span class="small">Bulan semasa</span></section><article class="card"><div class="row"><div><h3>Jumlah mengikut kategori</h3><div class="small">Kategori perbelanjaan paling tinggi</div></div><div class="metric red" id="insightTotal">RM 0.00</div></div><div class="category-bars" id="categoryBars" style="margin-top:16px"><div class="empty">Belum ada data perbelanjaan.</div></div></article>
@@ -491,6 +502,16 @@ body{padding-bottom:145px!important}
   <footer class="personalisation-foot"><span class="small">Tetapan disimpan berasingan daripada data kewangan.</span><button class="btn" id="personalisationDone" type="button">Selesai</button></footer>
  </section>
 </div>\n<div id="adamToast" class="adam-toast glass-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<style id="bank-statement-import-styles">
+#bankImportReview[hidden]{display:none!important}
+#bankImportReview .item{align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line,rgba(120,140,160,.18))}
+#bankImportReview .item>div:first-child{min-width:0;flex:1}
+#bankImportReview .item strong{display:block;font-size:13px;overflow-wrap:anywhere}
+#bankImportReview .item small{display:block;line-height:1.45;margin-top:3px}
+#bankImportReview .item>strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+#bankImportConfirm:disabled{opacity:.45;pointer-events:none}
+@media(max-width:600px){#transactionsSection .actions{width:100%;display:flex;flex-wrap:wrap}#transactionsSection .actions .btn{flex:1;min-width:130px}}
+</style>
 <div class="modal modal-backdrop" id="modal"><div class="dialog glass-card"><h2 id="modalTitle">Tambah rekod</h2><form id="modalForm" class="formgrid"></form><div class="dialog-actions"><button class="btn" type="button" onclick="closeModal()">Batal</button><button class="btn primary" type="button" id="saveModal">Simpan</button></div></div></div>
 <script>
 
@@ -1189,6 +1210,40 @@ async function runControlledRestoreTest(e){
   showToast('Ujian restore gagal','error');console.error(err);
  }finally{input.value='';}
 }
+
+
+/* Bank Islam CSV import: preview first; no data writes until confirmation. */
+let pendingBankStatementImport=null;
+function parseBankStatementCsv(text){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(ch==='"')quoted=false;else cell+=ch;}else if(ch==='"')quoted=true;else if(ch===','){row.push(cell);cell='';}else if(ch==='\n'){row.push(cell.replace(/\r$/,''));if(row.some(v=>v.trim()))rows.push(row);row=[];cell='';}else cell+=ch;}
+ if(cell.length||row.length){row.push(cell.replace(/\r$/,''));if(row.some(v=>v.trim()))rows.push(row);}
+ if(rows.length<2)throw Error('Fail CSV kosong atau tiada transaksi.');
+ const headers=rows.shift().map(v=>v.trim().replace(/^\uFEFF/,'').toLowerCase());
+ const col=name=>headers.indexOf(name.toLowerCase());
+ const required=['date','time','reference 1','reference 2','transaction description','transaction amount'];
+ const missing=required.filter(x=>col(x)<0);if(missing.length)throw Error('Lajur CSV tidak lengkap: '+missing.join(', '));
+ const months={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+ const parseDate=s=>{const m=String(s).trim().match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);if(!m||months[m[2].slice(0,3).toLowerCase()]===undefined)throw Error('Format tarikh tidak dikenali: '+s);return m[3]+'-'+String(months[m[2].slice(0,3).toLowerCase()]+1).padStart(2,'0')+'-'+m[1].padStart(2,'0')};
+ const out=[];
+ rows.forEach((r,i)=>{while(r.length<headers.length)r.push('');const date=parseDate(r[col('date')]);const rawAmount=String(r[col('transaction amount')]).trim().replace(/,/g,'');const amountMatch=rawAmount.match(/^([+-])\s*RM\s*(\d+(?:\.\d{1,2})?)$/i);if(!amountMatch)throw Error('Amaun tidak sah pada baris '+(i+2)+': '+rawAmount);const amount=Number(amountMatch[2]);if(!(amount>0))throw Error('Amaun mesti lebih besar daripada sifar pada baris '+(i+2));const type=amountMatch[1]==='+'?'income':'expense';const ref1=String(r[col('reference 1')]||'').trim(),ref2=String(r[col('reference 2')]||'').trim(),description=String(r[col('transaction description')]||'').trim(),time=String(r[col('time')]||'').trim();let category='Lain-lain';if(/PROFIT PAID/i.test(description))category='Faedah';else if(type==='income')category='Pindahan masuk';else if(/FPX/i.test(description)||/SHOPEE/i.test(ref1))category='Pembelian dalam talian';else if(/QR POS/i.test(description))category='Pembelian QR';else if(/QR P2P/i.test(description))category='Pemindahan';const key=[date,time,ref1,ref2,description,type,amount.toFixed(2)].map(v=>String(v).trim().toLowerCase()).join('|');out.push({date,time,ref1,ref2,description,type,amount,category,bankImportKey:key});});
+ return out;
+}
+function bankImportMoney(n){return 'RM'+(Number(n)||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function closeBankImportReview(){pendingBankStatementImport=null;const panel=$('bankImportReview');if(panel)panel.hidden=true;const input=$('bankStatementFile');if(input)input.value='';}
+function showBankImportReview(rows,fileName){
+ const panel=$('bankImportReview');if(!panel)return;const existing=new Set((data.transactions||[]).map(t=>t&&t.bankImportKey).filter(Boolean));const fresh=rows.filter(t=>!existing.has(t.bankImportKey));const dupeCount=rows.length-fresh.length;const income=fresh.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),expense=fresh.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+ pendingBankStatementImport={rows:fresh,fileName};$('bankImportSummary').textContent=fileName+' • '+rows.length+' baris dibaca';$('bankImportIncome').textContent=bankImportMoney(income);$('bankImportExpense').textContent=bankImportMoney(expense);$('bankImportCount').textContent=String(fresh.length);$('bankImportDuplicates').textContent=String(dupeCount);
+ const host=$('bankImportRows');host.innerHTML='';fresh.slice(0,100).forEach(t=>{const item=document.createElement('div');item.className='item';const left=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('small'),right=document.createElement('strong');name.textContent=t.ref1||t.description||'Transaksi';meta.textContent=t.date+' • '+t.time+' • '+t.category+' • '+t.description;right.textContent=(t.type==='income'?'+':'−')+bankImportMoney(t.amount);right.className=t.type==='income'?'mint':'red';left.append(name,meta);item.append(left,right);host.append(item)});if(fresh.length>100){const note=document.createElement('p');note.className='hint';note.textContent='Pratonton memaparkan 100 transaksi pertama. Semua '+fresh.length+' transaksi baharu akan diimport apabila disahkan.';host.append(note)}if(!fresh.length){host.innerHTML='<div class="empty">Semua transaksi dalam fail ini sudah pernah diimport. Tiada perubahan dibuat.</div>';$('bankImportConfirm').disabled=true;}else $('bankImportConfirm').disabled=false;
+ panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function handleBankStatementFile(event){const file=event.target.files&&event.target.files[0];if(!file)return;if(file.size>10*1024*1024){showToast('Fail CSV melebihi had 10 MB.','error');event.target.value='';return;}const reader=new FileReader();reader.onerror=()=>{showToast('Fail CSV tidak dapat dibaca.','error');event.target.value='';};reader.onload=()=>{try{const rows=parseBankStatementCsv(String(reader.result||''));showBankImportReview(rows,file.name);}catch(err){showToast('Import gagal: '+err.message,'error');console.error('Bank statement CSV:',err);event.target.value='';}};reader.readAsText(file,'UTF-8');}
+function confirmBankStatementImport(){if(!pendingBankStatementImport||!pendingBankStatementImport.rows.length)return;const rows=pendingBankStatementImport.rows;if(!confirm('Import '+rows.length+' transaksi ke ADAM? Baki dan laporan akan dikemas kini.'))return;const backup=JSON.stringify(data);try{const known=new Set((data.transactions||[]).map(t=>t&&t.bankImportKey).filter(Boolean));let added=0;rows.forEach(t=>{if(known.has(t.bankImportKey))return;const tx={id:makeTransactionId(),type:t.type,category:t.category,amount:t.amount,note:[t.ref1,t.description].filter(Boolean).join(' • ')||'Transaksi Bank Islam',date:t.date,time:t.time,bankReference:t.ref2,bankImportKey:t.bankImportKey,bankSource:'Bank Islam'};applyCashEffect(tx,1);data.transactions.push(tx);known.add(t.bankImportKey);added++;});if(!added){showToast('Tiada transaksi baharu untuk diimport.');closeBankImportReview();return;}persist();closeBankImportReview();showToast(added+' transaksi Bank Islam berjaya diimport.');}catch(err){try{data=JSON.parse(backup);localStorage.setItem(KEY,backup);}catch(_){}showToast('Import dibatalkan: '+err.message,'error');console.error(err);}}
+$('bankStatementImportBtn')?.addEventListener('click',()=>$('bankStatementFile')?.click());
+$('bankStatementFile')?.addEventListener('change',handleBankStatementFile);
+$('bankImportCancel')?.addEventListener('click',closeBankImportReview);
+$('bankImportCancelBottom')?.addEventListener('click',closeBankImportReview);
+$('bankImportConfirm')?.addEventListener('click',confirmBankStatementImport);
 
 function validateBackupData(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Struktur backup tidak sah');
