@@ -3198,3 +3198,84 @@ html:not(.dk) body{background:var(--bgx)!important;color:var(--ink)!important}
 @media(max-width:700px){
  .tabs.glass{background:var(--glass)!important}
 }
+
+
+/* Phase 52.40 — cleaner navigation geometry and clearer, lighter glass. */
+:root{
+ --glass:linear-gradient(135deg,rgba(255,255,255,.84),rgba(255,255,255,.68));
+ --gline:rgba(255,255,255,.94);
+ --gsh:inset 0 1px 0 rgba(255,255,255,.96),0 7px 22px rgba(34,55,95,.12);
+}
+.dk{
+ --glass:linear-gradient(135deg,rgba(28,40,62,.82),rgba(20,31,51,.72));
+ --gline:rgba(255,255,255,.26);
+ --gsh:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.25);
+}
+/* One balanced pill; equal-width navigation items and consistent spacing. */
+nav.tabs.glass{
+ position:fixed!important;left:50%!important;right:auto!important;bottom:14px!important;
+ transform:translateX(-50%)!important;
+ width:min(560px,calc(100% - 28px))!important;max-width:560px!important;
+ min-height:66px!important;box-sizing:border-box!important;
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ align-items:center!important;gap:5px!important;
+ padding:7px!important;margin:0!important;
+ border:1px solid var(--gline)!important;border-radius:24px!important;
+ background:rgba(255,255,255,.72)!important;
+ -webkit-backdrop-filter:blur(8px) saturate(155%)!important;
+ backdrop-filter:blur(8px) saturate(155%)!important;
+ box-shadow:var(--gsh)!important;z-index:1000!important;
+}
+nav.tabs.glass>button{
+ width:100%!important;min-width:0!important;min-height:50px!important;
+ margin:0!important;padding:5px 2px!important;
+ display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:center!important;gap:4px!important;
+ border:1px solid transparent!important;border-radius:16px!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#53627a!important;font-size:10px!important;font-weight:650!important;
+ line-height:1.1!important;white-space:nowrap!important;
+}
+nav.tabs.glass>button .tab-icon{display:block!important;font-size:19px!important;line-height:1!important}
+nav.tabs.glass>button .tab-label{display:block!important;font-size:9px!important;line-height:1.1!important;letter-spacing:-.1px!important}
+nav.tabs.glass>button.active{
+ background:rgba(47,109,246,.13)!important;
+ border:1px solid rgba(47,109,246,.22)!important;
+ color:#245fd8!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.82)!important;
+}
+.dk nav.tabs.glass{background:rgba(23,34,54,.76)!important}
+.dk nav.tabs.glass>button{color:#d1d9e8!important}
+.dk nav.tabs.glass>button.active{background:rgba(91,145,245,.22)!important;color:#c3d8ff!important}
+
+/* Lighter glass: visible content behind, restrained blur, stronger surface edge. */
+.glass-card,#modal .dialog.glass-card,.personalisation-dialog.glass-card{
+ background:rgba(255,255,255,.76)!important;
+ -webkit-backdrop-filter:blur(9px) saturate(145%)!important;
+ backdrop-filter:blur(9px) saturate(145%)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 16px 42px rgba(20,36,70,.16)!important;
+}
+#modal.modal,.personalisation-overlay{
+ background:rgba(17,28,68,.16)!important;
+ -webkit-backdrop-filter:blur(2px)!important;
+ backdrop-filter:blur(2px)!important;
+}
+#modal .dialog.glass-card,.personalisation-dialog.glass-card{
+ border-radius:22px!important;
+}
+.dk .glass-card,.dk #modal .dialog.glass-card,.dk .personalisation-dialog.glass-card{
+ background:rgba(25,37,57,.78)!important;
+ border-color:rgba(255,255,255,.25)!important;
+ color:#eef3ff!important;
+}
+.dk #modal.modal,.dk .personalisation-overlay{background:rgba(2,8,18,.24)!important}
+@media(max-width:390px){
+ nav.tabs.glass{width:calc(100% - 18px)!important;bottom:8px!important;gap:2px!important;padding:5px!important}
+ nav.tabs.glass>button{min-height:47px!important;gap:3px!important}
+ nav.tabs.glass>button .tab-icon{font-size:17px!important}
+ nav.tabs.glass>button .tab-label{font-size:8px!important}
+}
+@media(min-width:700px){
+ nav.tabs.glass{bottom:18px!important}
+}
