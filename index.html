@@ -180,6 +180,20 @@ html.lite .glass,html.lite .glass-card{-webkit-backdrop-filter:none!important;ba
 html.lite[data-theme="dark-premium"] .glass,html.lite[data-theme="dark-premium"] .glass-card,html.lite[data-theme="dark-glass"] .glass,html.lite[data-theme="dark-glass"] .glass-card{background:#18213f!important}
 @media(prefers-reduced-transparency:reduce){.glass,.glass-card,.glass-chip,.tabs.glass,.modal-backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 
+
+/* User-controlled Liquid Glass intensity; remove the opaque active-tab tile. */
+:root{--adam-glass-blur:20px}
+.glass,.glass-card,.glass-chip,.tabs.glass,.modal-backdrop{-webkit-backdrop-filter:blur(var(--adam-glass-blur)) saturate(180%)!important;backdrop-filter:blur(var(--adam-glass-blur)) saturate(180%)!important}
+.tabs.glass{overflow:visible!important}
+.tabs.glass .glass-chip,.tabs.glass .glass-chip.active{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important}
+.tabs.glass .glass-chip.active{color:var(--accent,#B69CFF)!important}
+.tabs.glass .glass-chip.active .tab-icon{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent,#B69CFF) 35%,transparent))}
+.glass-blur-control{padding:13px;border:1px solid var(--line);border-radius:15px;background:rgba(127,145,125,.07);margin-top:12px}
+.glass-blur-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+#glassBlurValue{font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
+#glassBlurRange{display:block;width:100%;margin:16px 0 8px;accent-color:var(--accent);cursor:pointer}
+.glass-blur-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+
 </style>
 <link rel="stylesheet" href="assets/glisse-liquid-glass.css?v=81">
 
@@ -519,6 +533,7 @@ html.lite[data-theme="dark-premium"] .glass,html.lite[data-theme="dark-premium"]
      <button class="theme-option" type="button" data-theme-choice="auto" aria-pressed="false"><span class="theme-swatch theme-swatch-auto"></span><strong>Auto</strong><small>Ikut sistem peranti</small></button>
     </div><p class="theme-current small" id="themeCurrent" aria-live="polite">Tema semasa: Light</p>
    </article>
+   <article class="personalisation-section personalisation-glass"><h3>Liquid Glass</h3><p class="small">Kawal kekuatan kabur kaca pada navigation, kad dan popup. Perubahan dipaparkan serta-merta.</p><div class="glass-blur-control"><div class="glass-blur-meta"><label for="glassBlurRange"><strong>Tahap blur</strong></label><output id="glassBlurValue" for="glassBlurRange">20 px</output></div><input id="glassBlurRange" type="range" min="0" max="30" step="1" value="20"><div class="glass-blur-scale"><span>Jelas</span><span>Lembut</span><span>Kabur</span></div></div><p class="small" id="glassBlurStatus" aria-live="polite">Disimpan pada peranti ini.</p></article>
    <article class="personalisation-section personalisation-accent"><h3>Accent Colour Studio</h3><p class="small">Pilih warna aksen untuk butang utama, penanda aktif, graf dan elemen penting dashboard.</p>
     <div class="accent-presets" role="group" aria-label="Warna aksen preset">
      <button type="button" class="accent-option" data-accent="#B9E477" aria-label="Lime" aria-pressed="false"><span style="--swatch:#B9E477"></span><small>Lime</small></button>
@@ -1914,5 +1929,8 @@ const restoreButton=document.getElementById('adRecoveryRestore');if(restoreButto
  let lite='auto';try{lite=localStorage.getItem('lite')||'auto'}catch(e){}
  applyLite(lite);
 })();
+</script>
+<script>
+(()=>{const key='adam-personalisation-glass-blur-v1',root=document.documentElement,range=document.getElementById('glassBlurRange'),output=document.getElementById('glassBlurValue'),status=document.getElementById('glassBlurStatus');if(!range)return;let value=20;try{const saved=Number(localStorage.getItem(key));if(Number.isFinite(saved)&&saved>=0&&saved<=30)value=saved}catch(e){}const apply=(n,save)=>{value=Math.max(0,Math.min(30,Math.round(Number(n)||0)));root.style.setProperty('--adam-glass-blur',value+'px');range.value=String(value);if(output)output.textContent=value+' px';if(status)status.textContent='Tahap blur: '+value+' px'+(save?' · Disimpan pada peranti ini':'');if(save){try{localStorage.setItem(key,String(value))}catch(e){if(status)status.textContent='Tetapan digunakan sementara — storan peranti tidak tersedia.'}}};range.addEventListener('input',()=>apply(range.value,true));apply(value,false)})();
 </script>
 </body></html>
