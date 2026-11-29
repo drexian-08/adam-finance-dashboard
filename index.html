@@ -194,6 +194,33 @@ html.lite[data-theme="dark-premium"] .glass,html.lite[data-theme="dark-premium"]
 #glassBlurRange{display:block;width:100%;margin:16px 0 8px;accent-color:var(--accent);cursor:pointer}
 .glass-blur-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
 
+
+/* ADAM GLASS INTENSITY FIX — slider owns the actual material values */
+:root{--adam-glass-blur:20px;--adam-glass-tint-alpha:.162}
+.tabs.glass{
+ background:rgba(255,255,255,var(--adam-glass-tint-alpha))!important;
+ background-image:none!important;
+ -webkit-backdrop-filter:blur(var(--adam-glass-blur)) saturate(180%)!important;
+ backdrop-filter:blur(var(--adam-glass-blur)) saturate(180%)!important;
+}
+html[data-theme="dark-premium"] .tabs.glass,html[data-theme="dark-glass"] .tabs.glass{
+ background:rgba(10,18,38,var(--adam-glass-tint-alpha))!important;
+ background-image:none!important;
+}
+.glass,.glass-card{
+ background:rgba(255,255,255,var(--adam-glass-tint-alpha))!important;
+ -webkit-backdrop-filter:blur(var(--adam-glass-blur)) saturate(180%)!important;
+ backdrop-filter:blur(var(--adam-glass-blur)) saturate(180%)!important;
+}
+html[data-theme="dark-premium"] .glass,html[data-theme="dark-glass"] .glass,
+html[data-theme="dark-premium"] .glass-card,html[data-theme="dark-glass"] .glass-card{
+ background:rgba(10,18,38,var(--adam-glass-tint-alpha))!important;
+}
+.tabs.glass .glass-chip,.tabs.glass .glass-chip.active{
+ background:transparent!important;background-image:none!important;
+ box-shadow:none!important;border-color:transparent!important;
+}
+
 </style>
 <link rel="stylesheet" href="assets/glisse-liquid-glass.css?v=81">
 
@@ -1931,6 +1958,7 @@ const restoreButton=document.getElementById('adRecoveryRestore');if(restoreButto
 })();
 </script>
 <script>
-(()=>{const key='adam-personalisation-glass-blur-v1',root=document.documentElement,range=document.getElementById('glassBlurRange'),output=document.getElementById('glassBlurValue'),status=document.getElementById('glassBlurStatus');if(!range)return;let value=20;try{const saved=Number(localStorage.getItem(key));if(Number.isFinite(saved)&&saved>=0&&saved<=30)value=saved}catch(e){}const apply=(n,save)=>{value=Math.max(0,Math.min(30,Math.round(Number(n)||0)));root.style.setProperty('--adam-glass-blur',value+'px');range.value=String(value);if(output)output.textContent=value+' px';if(status)status.textContent='Tahap blur: '+value+' px'+(save?' · Disimpan pada peranti ini':'');if(save){try{localStorage.setItem(key,String(value))}catch(e){if(status)status.textContent='Tetapan digunakan sementara — storan peranti tidak tersedia.'}}};range.addEventListener('input',()=>apply(range.value,true));apply(value,false)})();
+(()=>{const key='adam-personalisation-glass-blur-v1',root=document.documentElement,range=document.getElementById('glassBlurRange'),output=document.getElementById('glassBlurValue'),status=document.getElementById('glassBlurStatus');if(!range)return;let value=20;try{const saved=Number(localStorage.getItem(key));if(Number.isFinite(saved)&&saved>=0&&saved<=30)value=saved}catch(e){}const apply=(n,save)=>{value=Math.max(0,Math.min(30,Math.round(Number(n)||0)));root.style.setProperty('--adam-glass-blur',value+'px');
+  root.style.setProperty('--adam-glass-tint-alpha',(0.035+(value/30)*0.19).toFixed(3));range.value=String(value);if(output)output.textContent=value+' px';if(status)status.textContent='Tahap blur: '+value+' px'+(save?' · Disimpan pada peranti ini':'');if(save){try{localStorage.setItem(key,String(value))}catch(e){if(status)status.textContent='Tetapan digunakan sementara — storan peranti tidak tersedia.'}}};range.addEventListener('input',()=>apply(range.value,true));apply(value,false)})();
 </script>
 </body></html>
