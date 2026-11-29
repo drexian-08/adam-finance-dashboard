@@ -201,6 +201,103 @@ html.lite[data-theme="dark-premium"] .glass,html.lite[data-theme="dark-premium"]
 </style>
 <link rel="stylesheet" href="assets/glisse-liquid-glass.css?v=81">
 
+
+<style id="adam-unified-glass-pass">
+/* ADAM unified Liquid Glass: shared material across navigation, overlays and controls. */
+:root{--adam-glass-blur:16px;--adam-glass-tint-alpha:.58;--adam-glass-edge:rgba(255,255,255,.76);--adam-glass-elevation:0 12px 34px rgba(28,48,78,.12),inset 0 1px 0 rgba(255,255,255,.72)}
+:root:not(.dk) .hero,:root:not(.dk) .card,:root:not(.dk) .item,
+:root:not(.dk) .tabs,:root:not(.dk) .dialog,:root:not(.dk) .glass-card,
+:root:not(.dk) .personalisation-section,:root:not(.dk) .personalisation-dialog,
+:root:not(.dk) .calendar-day,:root:not(.dk) .data-health,:root:not(.dk) .chart-card,
+:root:not(.dk) .chart-switch,:root:not(.dk) .privacy-menu-toggle,
+:root:not(.dk) .action-plan-item,:root:not(.dk) .recurring-item,
+:root:not(.dk) .cashflow-forecast-main,:root:not(.dk) .debt-planner-principal,
+:root:not(.dk) .adam-toast,:root:not(.dk) .quick-add{
+  -webkit-backdrop-filter:blur(var(--adam-glass-blur)) saturate(1.48)!important;
+  backdrop-filter:blur(var(--adam-glass-blur)) saturate(1.48)!important;
+  border-color:var(--adam-glass-edge)!important;
+  box-shadow:var(--adam-glass-elevation)!important;
+}
+:root:not(.dk) .hero,:root:not(.dk) .card,:root:not(.dk) .item,
+:root:not(.dk) .tabs,:root:not(.dk) .dialog,:root:not(.dk) .glass-card,
+:root:not(.dk) .personalisation-section,:root:not(.dk) .personalisation-dialog,
+:root:not(.dk) .calendar-day,:root:not(.dk) .data-health,:root:not(.dk) .chart-card,
+:root:not(.dk) .privacy-menu-toggle,:root:not(.dk) .action-plan-item,
+:root:not(.dk) .recurring-item,:root:not(.dk) .cashflow-forecast-main,
+:root:not(.dk) .debt-planner-principal{
+  background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.43) 55%,rgba(232,241,255,.34))!important;
+}
+:root:not(.dk) .tabs{background:rgba(255,255,255,.56)!important}
+:root:not(.dk) .btn,:root:not(.dk) .field,:root:not(.dk) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+:root:not(.dk) select,:root:not(.dk) textarea,:root:not(.dk) .chart-switch button{
+  -webkit-backdrop-filter:blur(calc(var(--adam-glass-blur)*.72)) saturate(1.35)!important;
+  backdrop-filter:blur(calc(var(--adam-glass-blur)*.72)) saturate(1.35)!important;
+  background-color:rgba(255,255,255,.48)!important;
+  border-color:rgba(255,255,255,.76)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 13px rgba(34,52,83,.055)!important;
+}
+:root:not(.dk) .btn.primary,:root:not(.dk) .quick-add{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 72%,white),var(--accent))!important;
+  border:1px solid rgba(255,255,255,.68)!important;
+}
+:root:not(.dk) .tabs button.active{
+  background:color-mix(in srgb,var(--accent) 22%,rgba(255,255,255,.52))!important;
+  border:1px solid color-mix(in srgb,var(--accent) 42%,white)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 4px 15px color-mix(in srgb,var(--accent) 14%,transparent)!important;
+}
+:root:not(.dk) .modal,:root:not(.dk) .personalisation-overlay{
+  background:rgba(23,34,55,.20)!important;
+  -webkit-backdrop-filter:blur(3px) saturate(1.15)!important;
+  backdrop-filter:blur(3px) saturate(1.15)!important;
+}
+:root:not(.dk) .dialog,:root:not(.dk) .personalisation-dialog{
+  background:rgba(248,251,255,.68)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 24px 70px rgba(18,34,59,.22),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+:root.dk .hero,:root.dk .card,:root.dk .item,:root.dk .tabs,
+:root.dk .dialog,:root.dk .glass-card,:root.dk .personalisation-section,
+:root.dk .personalisation-dialog,:root.dk .calendar-day,:root.dk .data-health,
+:root.dk .chart-card,:root.dk .privacy-menu-toggle,:root.dk .action-plan-item,
+:root.dk .recurring-item,:root.dk .cashflow-forecast-main,:root.dk .debt-planner-principal,
+:root.dk .adam-toast,:root.dk .quick-add{
+  -webkit-backdrop-filter:blur(var(--adam-glass-blur)) saturate(1.42)!important;
+  backdrop-filter:blur(var(--adam-glass-blur)) saturate(1.42)!important;
+  border-color:rgba(205,221,255,.24)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  background:linear-gradient(135deg,rgba(31,48,72,.72),rgba(20,32,52,.54) 58%,rgba(39,52,78,.42))!important;
+}
+:root.dk .btn,:root.dk .field,:root.dk input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+:root.dk select,:root.dk textarea,:root.dk .chart-switch button{
+  -webkit-backdrop-filter:blur(calc(var(--adam-glass-blur)*.72)) saturate(1.3)!important;
+  backdrop-filter:blur(calc(var(--adam-glass-blur)*.72)) saturate(1.3)!important;
+  background:rgba(28,43,66,.54)!important;border-color:rgba(205,221,255,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 4px 14px rgba(0,0,0,.14)!important;
+}
+:root.dk .modal,:root.dk .personalisation-overlay{background:rgba(0,7,18,.36)!important;-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important}
+:root.dk .tabs button.active{background:color-mix(in srgb,var(--accent) 22%,rgba(30,47,72,.7))!important;border-color:color-mix(in srgb,var(--accent) 44%,transparent)!important}
+:root.dk .dialog,:root.dk .personalisation-dialog{background:rgba(22,36,57,.78)!important;color:#f0f4ff!important}
+.adam-toast{border:1px solid rgba(255,255,255,.42)!important}
+@media(max-width:700px){
+  :root:not(.lite) .hero,:root:not(.lite) .card,:root:not(.lite) .item,
+  :root:not(.lite) .tabs,:root:not(.lite) .dialog,:root:not(.lite) .glass-card,
+  :root:not(.lite) .personalisation-section,:root:not(.lite) .personalisation-dialog,
+  :root:not(.lite) .calendar-day,:root:not(.lite) .adam-toast{
+    -webkit-backdrop-filter:blur(var(--adam-glass-blur)) saturate(1.38)!important;
+    backdrop-filter:blur(var(--adam-glass-blur)) saturate(1.38)!important;
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  .hero,.card,.item,.tabs,.dialog,.glass-card,.personalisation-section,.personalisation-dialog,.field,.btn{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+}
+:root.lite .hero,:root.lite .card,:root.lite .item,:root.lite .tabs,:root.lite .dialog,
+:root.lite .glass-card,:root.lite .personalisation-section,:root.lite .personalisation-dialog,
+:root.lite .field,:root.lite .btn,:root.lite .adam-toast{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="top" id="home"><div class="brand">ADAM / PRIVATE FINANCE</div><div style="display:flex;align-items:center;gap:12px"><button class="btn glass glass-chip" id="personalisationOpenTop" type="button">⚙ Personalisation</button><div class="date" id="today"></div></div></header>
