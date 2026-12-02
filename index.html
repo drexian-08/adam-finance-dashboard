@@ -298,7 +298,19 @@ html.lite[data-theme="dark-premium"] .glass,html.lite[data-theme="dark-premium"]
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
 </style>
-</head>
+<style id="adam-rounded-navigation">
+/* Rounded pill navigation — consistent on mobile and desktop. */
+nav.tabs.glass{
+  border-radius:999px!important;overflow:hidden!important;
+  padding:8px!important;min-height:68px!important;clip-path:none!important;
+}
+nav.tabs.glass>button,nav.tabs.glass>button.glass-chip,
+nav.tabs.glass>button.active{border-radius:999px!important;overflow:hidden!important}
+@media(max-width:390px){
+  nav.tabs.glass{border-radius:999px!important;padding:6px!important}
+  nav.tabs.glass>button{border-radius:999px!important}
+}
+</style></head>
 <body><main class="wrap">
 <header class="top" id="home"><div class="brand">ADAM / PRIVATE FINANCE</div><div style="display:flex;align-items:center;gap:12px"><button class="btn glass glass-chip" id="personalisationOpenTop" type="button">⚙ Personalisation</button><div class="date" id="today"></div></div></header>
 <section class="hero"><div class="brand">YOUR MONEY, YOUR PACE</div><div class="hello">Hi Mr. <span id="accountDisplayName">ADAM.</span></div><div class="sub">Sikit demi sedikit, lama-lama jadi bukit.</div><div class="balance-label">Jumlah kekayaan bersih</div><div class="balance" id="netWorth">RM 0.00</div><div class="hero-foot"><span>↑ Aset <b id="assetsMini">RM 0.00</b></span><span>↓ Hutang <b id="debtMini">RM 0.00</b></span></div></section>
