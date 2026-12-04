@@ -310,7 +310,28 @@ nav.tabs.glass>button.active{border-radius:999px!important;overflow:hidden!impor
   nav.tabs.glass{border-radius:999px!important;padding:6px!important}
   nav.tabs.glass>button{border-radius:999px!important}
 }
-</style></head>
+
+<style id="adam-laptop-navigation-fix">
+/* Laptop: override the legacy vertical sidebar geometry and keep the dock at the bottom. */
+@media(min-width:900px){
+  body{padding-bottom:112px!important}
+  nav.tabs.glass{
+    position:fixed!important;left:50%!important;right:auto!important;
+    top:auto!important;bottom:18px!important;transform:translateX(-50%)!important;
+    width:min(560px,calc(100% - 28px))!important;max-width:560px!important;
+    height:68px!important;min-height:68px!important;max-height:68px!important;
+    box-sizing:border-box!important;display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    flex-direction:row!important;align-items:center!important;justify-content:center!important;
+    gap:5px!important;padding:8px!important;border-radius:999px!important;
+    overflow:hidden!important;clip-path:none!important;z-index:1000!important;
+  }
+  nav.tabs.glass>button{
+    width:100%!important;min-width:0!important;height:50px!important;min-height:50px!important;
+    margin:0!important;border-radius:999px!important;overflow:hidden!important;
+  }
+}
+</style></style></head>
 <body><main class="wrap">
 <header class="top" id="home"><div class="brand">ADAM / PRIVATE FINANCE</div><div style="display:flex;align-items:center;gap:12px"><button class="btn glass glass-chip" id="personalisationOpenTop" type="button">⚙ Personalisation</button><div class="date" id="today"></div></div></header>
 <section class="hero"><div class="brand">YOUR MONEY, YOUR PACE</div><div class="hello">Hi Mr. <span id="accountDisplayName">ADAM.</span></div><div class="sub">Sikit demi sedikit, lama-lama jadi bukit.</div><div class="balance-label">Jumlah kekayaan bersih</div><div class="balance" id="netWorth">RM 0.00</div><div class="hero-foot"><span>↑ Aset <b id="assetsMini">RM 0.00</b></span><span>↓ Hutang <b id="debtMini">RM 0.00</b></span></div></section>
