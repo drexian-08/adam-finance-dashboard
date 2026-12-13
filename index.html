@@ -682,7 +682,45 @@ nav.tabs.glass>button.active{border-radius:999px!important;overflow:hidden!impor
      <button class="theme-option" type="button" data-theme-choice="auto" aria-pressed="false"><span class="theme-swatch theme-swatch-auto"></span><strong>Auto</strong><small>Ikut sistem peranti</small></button>
     </div><p class="theme-current small" id="themeCurrent" aria-live="polite">Tema semasa: Light</p>
    </article>
-   <article class="personalisation-section personalisation-glass"><h3>Liquid Glass</h3><p class="small">Kawal kekuatan kabur kaca pada navigation, kad dan popup. Perubahan dipaparkan serta-merta.</p><div class="glass-blur-control"><div class="glass-blur-meta"><label for="glassBlurRange"><strong>Tahap blur</strong></label><output id="glassBlurValue" for="glassBlurRange">20 px</output></div><input id="glassBlurRange" type="range" min="0" max="30" step="1" value="20"><div class="glass-blur-scale"><span>Jelas</span><span>Lembut</span><span>Kabur</span></div></div><p class="small" id="glassBlurStatus" aria-live="polite">Disimpan pada peranti ini.</p></article>
+   <article class="personalisation-section personalisation-glass" id="liquidGlassStudio">
+    <h3>Liquid Glass Studio</h3>
+    <p class="small">Laraskan bahan kaca, cahaya dan bentuk bucu. Perubahan digunakan serta-merta pada semua bahagian dashboard dan saiz skrin.</p>
+    <div class="lgx-presets" role="group" aria-label="Preset Liquid Glass">
+      <button type="button" data-lgx-preset="Seimbang">Seimbang</button>
+      <button type="button" data-lgx-preset="Jernih">Jernih</button>
+      <button type="button" data-lgx-preset="Frosted">Frosted</button>
+      <button type="button" data-lgx-preset="Tajam">Tajam</button>
+      <button type="button" data-lgx-preset="Halus">Halus</button>
+    </div>
+    <div class="lgx-slider-grid">
+      <label class="lgx-slider"><span><strong>Blur</strong><output data-lgx-value="blur">50%</output></span><input type="range" min="0" max="100" value="50" data-lgx-key="blur"></label>
+      <label class="lgx-slider"><span><strong>Kejernihan</strong><output data-lgx-value="clear">70%</output></span><input type="range" min="0" max="100" value="70" data-lgx-key="clear"></label>
+      <label class="lgx-slider"><span><strong>Bias cahaya</strong><output data-lgx-value="bend">55%</output></span><input type="range" min="0" max="100" value="55" data-lgx-key="bend"></label>
+      <label class="lgx-slider"><span><strong>Kilau & tepi</strong><output data-lgx-value="shine">70%</output></span><input type="range" min="0" max="100" value="70" data-lgx-key="shine"></label>
+      <label class="lgx-slider"><span><strong>Saturasi warna</strong><output data-lgx-value="sat">50%</output></span><input type="range" min="0" max="100" value="50" data-lgx-key="sat"></label>
+      <label class="lgx-slider"><span><strong>Bayangan</strong><output data-lgx-value="shadow">40%</output></span><input type="range" min="0" max="100" value="40" data-lgx-key="shadow"></label>
+      <label class="lgx-slider"><span><strong>Rounded</strong><output data-lgx-value="round">Asli</output></span><input type="range" min="0" max="100" value="0" data-lgx-key="round"></label>
+      <label class="lgx-slider"><span><strong>Warna latar</strong><output data-lgx-value="auroraAmt">80%</output></span><input type="range" min="0" max="100" value="80" data-lgx-key="auroraAmt"></label>
+    </div>
+    <div class="lgx-colour-block"><strong>Palet warna Liquid Glass</strong><div class="lgx-palette" role="group" aria-label="Palet warna">
+      <button type="button" data-lgx-palette="pelangi" aria-label="Pelangi" title="Pelangi"></button>
+      <button type="button" data-lgx-palette="samudra" aria-label="Samudra" title="Samudra"></button>
+      <button type="button" data-lgx-palette="senja" aria-label="Senja" title="Senja"></button>
+      <button type="button" data-lgx-palette="mint" aria-label="Mint" title="Mint"></button>
+      <button type="button" data-lgx-palette="mono" aria-label="Monokrom" title="Monokrom"></button>
+    </div></div>
+    <div class="lgx-switches">
+      <label><input type="checkbox" id="lgxAurora" checked><span><strong>Warna aurora</strong><small class="small">Latar warna lembut di belakang dashboard</small></span></label>
+      <label><input type="checkbox" id="lgxRefract" checked><span><strong>Bias pembiasan</strong><small class="small">Tambah kilauan bias pada permukaan kaca</small></span></label>
+    </div>
+    <div class="lgx-targets"><strong>Gunakan efek pada</strong>
+      <label><input type="checkbox" data-lgx-target="bars" checked> Navigation & bar</label>
+      <label><input type="checkbox" data-lgx-target="cards" checked> Kad & panel</label>
+      <label><input type="checkbox" data-lgx-target="controls" checked> Butang & input</label>
+      <label><input type="checkbox" data-lgx-target="popups" checked> Popup & dialog</label>
+    </div>
+    <div class="lgx-footer"><button type="button" class="btn" id="lgxReset">Pulihkan tetapan Liquid Glass</button><span class="small" id="lgxStatus" aria-live="polite">Tetapan disimpan pada peranti ini.</span></div>
+   </article>
    <article class="personalisation-section personalisation-accent"><h3>Accent Colour Studio</h3><p class="small">Pilih warna aksen untuk butang utama, penanda aktif, graf dan elemen penting dashboard.</p>
     <div class="accent-presets" role="group" aria-label="Warna aksen preset">
      <button type="button" class="accent-option" data-accent="#B9E477" aria-label="Lime" aria-pressed="false"><span style="--swatch:#B9E477"></span><small>Lime</small></button>
@@ -2082,5 +2120,108 @@ const restoreButton=document.getElementById('adRecoveryRestore');if(restoreButto
 <script>
 (()=>{const key='adam-personalisation-glass-blur-v1',root=document.documentElement,range=document.getElementById('glassBlurRange'),output=document.getElementById('glassBlurValue'),status=document.getElementById('glassBlurStatus');if(!range)return;let value=20;try{const saved=Number(localStorage.getItem(key));if(Number.isFinite(saved)&&saved>=0&&saved<=30)value=saved}catch(e){}const apply=(n,save)=>{value=Math.max(0,Math.min(30,Math.round(Number(n)||0)));root.style.setProperty('--adam-glass-blur',value+'px');
   root.style.setProperty('--adam-glass-tint-alpha',(value/30*.82).toFixed(3));range.value=String(value);if(output)output.textContent=value+' px';if(status)status.textContent='Tahap blur: '+value+' px'+(save?' · Disimpan pada peranti ini':'');if(save){try{localStorage.setItem(key,String(value))}catch(e){if(status)status.textContent='Tetapan digunakan sementara — storan peranti tidak tersedia.'}}};range.addEventListener('input',()=>apply(range.value,true));apply(value,false)})();
+</script>
+<style id="adam-liquid-glass-studio-css">
+/* Liquid Glass Studio — parameters adapted from the supplied extension. */
+#liquidGlassStudio .lgx-presets{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#liquidGlassStudio .lgx-presets button{border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:rgba(255,255,255,.12);color:var(--ink);font:inherit;font-size:11px;cursor:pointer}
+#liquidGlassStudio .lgx-presets button.on{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent)}
+#liquidGlassStudio .lgx-slider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#liquidGlassStudio .lgx-slider{display:block;min-width:0;padding:11px;border:1px solid var(--line);border-radius:14px;background:rgba(127,145,125,.06)}
+#liquidGlassStudio .lgx-slider>span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
+#liquidGlassStudio .lgx-slider output{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800;white-space:nowrap}
+#liquidGlassStudio .lgx-slider input{display:block;width:100%;margin:13px 0 2px;accent-color:var(--accent)}
+#liquidGlassStudio .lgx-colour-block{margin-top:14px}
+#liquidGlassStudio .lgx-palette{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px}
+#liquidGlassStudio .lgx-palette button{width:35px;height:35px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+#liquidGlassStudio .lgx-palette button[data-lgx-palette="pelangi"]{background:linear-gradient(135deg,#ff78b4,#ffc85a,#46c8ff,#9678ff)}
+#liquidGlassStudio .lgx-palette button[data-lgx-palette="samudra"]{background:linear-gradient(135deg,#2ec4ff,#3a7bff,#7affd9,#8b5cff)}
+#liquidGlassStudio .lgx-palette button[data-lgx-palette="senja"]{background:linear-gradient(135deg,#ff6b6b,#ffb347,#ff5fa2,#a855f7)}
+#liquidGlassStudio .lgx-palette button[data-lgx-palette="mint"]{background:linear-gradient(135deg,#34d399,#a3e635,#22d3ee,#60a5fa)}
+#liquidGlassStudio .lgx-palette button[data-lgx-palette="mono"]{background:linear-gradient(135deg,#fff,#9ca3af,#d1d5db,#6b7280)}
+#liquidGlassStudio .lgx-palette button.on{outline:2px solid var(--accent);outline-offset:3px}
+#liquidGlassStudio .lgx-switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
+#liquidGlassStudio .lgx-switches label{display:flex;align-items:flex-start;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px}
+#liquidGlassStudio .lgx-switches small{display:block;margin-top:3px}
+#liquidGlassStudio .lgx-targets{display:flex;flex-wrap:wrap;gap:10px 16px;padding-top:14px;margin-top:14px;border-top:1px solid var(--line);font-size:12px}
+#liquidGlassStudio .lgx-targets>strong{width:100%}
+#liquidGlassStudio .lgx-targets label{display:flex;align-items:center;gap:6px}
+#liquidGlassStudio .lgx-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:520px){#liquidGlassStudio .lgx-slider-grid{grid-template-columns:1fr}#liquidGlassStudio .lgx-switches{grid-template-columns:1fr}}
+</style>
+<style id="adam-liquid-glass-studio-effects">
+:root{--lgx-blur:10px;--lgx-clear:.58;--lgx-bend:.55;--lgx-shine:.7;--lgx-sat:180%;--lgx-shadow:.4;--lgx-radius:0px;--lgx-aurora:.8;--lgx-glass-filter:blur(var(--lgx-blur)) saturate(var(--lgx-sat))}
+:root.lgx-bars-off .tabs.glass,:root.lgx-bars-off header.top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:root.lgx-cards-off .hero,:root.lgx-cards-off .card,:root.lgx-cards-off .item,:root.lgx-cards-off .glass-card,:root.lgx-cards-off .personalisation-section,:root.lgx-cards-off .calendar-day{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:root.lgx-controls-off .btn,:root.lgx-controls-off .field,:root.lgx-controls-off input,:root.lgx-controls-off select,:root.lgx-controls-off textarea{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:root.lgx-popups-off .dialog,:root.lgx-popups-off .personalisation-dialog,:root.lgx-popups-off .modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:root.lgx-glass-on .hero,:root.lgx-glass-on .card,:root.lgx-glass-on .item,:root.lgx-glass-on .tabs.glass,:root.lgx-glass-on .glass,:root.lgx-glass-on .glass-card,:root.lgx-glass-on .dialog,:root.lgx-glass-on .personalisation-section,:root.lgx-glass-on .calendar-day,:root.lgx-glass-on .chart-card,:root.lgx-glass-on .quick-add,:root.lgx-glass-on .adam-toast{
+ -webkit-backdrop-filter:var(--lgx-glass-filter)!important;backdrop-filter:var(--lgx-glass-filter)!important;
+}
+:root.lgx-glass-on .hero,:root.lgx-glass-on .card,:root.lgx-glass-on .item,:root.lgx-glass-on .tabs.glass,:root.lgx-glass-on .glass-card,:root.lgx-glass-on .dialog,:root.lgx-glass-on .personalisation-section,:root.lgx-glass-on .calendar-day,:root.lgx-glass-on .chart-card{
+ background-color:rgba(255,255,255,var(--lgx-clear))!important;
+ border-color:rgba(255,255,255,calc(.18 + var(--lgx-shine)*.5))!important;
+ box-shadow:0 8px calc(12px + var(--lgx-shadow)*24px) rgba(0,0,0,calc(var(--lgx-shadow)*.16)),inset 0 1px 0 rgba(255,255,255,calc(var(--lgx-shine)*.8)),inset 0 0 0 1px rgba(255,255,255,calc(var(--lgx-shine)*.2))!important;
+}
+:root.lgx-glass-on .btn,:root.lgx-glass-on .field,:root.lgx-glass-on input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),:root.lgx-glass-on select,:root.lgx-glass-on textarea{
+ -webkit-backdrop-filter:blur(calc(var(--lgx-blur)*.72)) saturate(var(--lgx-sat))!important;backdrop-filter:blur(calc(var(--lgx-blur)*.72)) saturate(var(--lgx-sat))!important;
+}
+:root.lgx-glass-on .hero,:root.lgx-glass-on .card,:root.lgx-glass-on .item,:root.lgx-glass-on .tabs.glass,:root.lgx-glass-on .glass-card,:root.lgx-glass-on .dialog,:root.lgx-glass-on .personalisation-section,:root.lgx-glass-on .calendar-day,:root.lgx-glass-on .chart-card,:root.lgx-glass-on .btn,:root.lgx-glass-on .field,:root.lgx-glass-on select,:root.lgx-glass-on textarea{
+ border-radius:var(--lgx-radius)!important;
+}
+:root.lgx-glass-on .hero,:root.lgx-glass-on .card,:root.lgx-glass-on .item,:root.lgx-glass-on .tabs.glass,:root.lgx-glass-on .glass-card,:root.lgx-glass-on .dialog,:root.lgx-glass-on .personalisation-section,:root.lgx-glass-on .calendar-day,:root.lgx-glass-on .chart-card{
+ background-image:linear-gradient(135deg,rgba(255,255,255,calc(var(--lgx-shine)*.34)),transparent 44%,rgba(255,255,255,calc(var(--lgx-shine)*.16)))!important;
+}
+:root.lgx-glass-on .tabs.glass,:root.lgx-glass-on .glass-card,:root.lgx-glass-on .dialog,:root.lgx-glass-on .personalisation-dialog{background-color:rgba(255,255,255,var(--lgx-clear))!important}
+:root.lgx-aurora-on body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--lgx-aurora);background:radial-gradient(45% 40% at 12% 12%,rgba(255,120,180,.34),transparent),radial-gradient(40% 40% at 88% 18%,rgba(70,200,255,.3),transparent),radial-gradient(50% 45% at 82% 88%,rgba(150,120,255,.3),transparent),radial-gradient(45% 45% at 14% 86%,rgba(255,200,90,.3),transparent)}
+:root.lgx-glass-on.dk .hero,:root.lgx-glass-on.dk .card,:root.lgx-glass-on.dk .item,:root.lgx-glass-on.dk .tabs.glass,:root.lgx-glass-on.dk .glass-card,:root.lgx-glass-on.dk .dialog,:root.lgx-glass-on.dk .personalisation-section,:root.lgx-glass-on.dk .calendar-day,:root.lgx-glass-on.dk .chart-card{background-color:rgba(18,29,48,var(--lgx-clear))!important}
+</style>
+<script id="adam-liquid-glass-studio-js">
+(()=> {
+ const root=document.documentElement,box=document.getElementById('liquidGlassStudio');
+ if(!box||box.dataset.ready)return;box.dataset.ready='1';
+ const KEY='adam-liquid-glass-studio-v1';
+ const PALETTES={pelangi:['#ff78b4','#ffc85a','#46c8ff','#9678ff'],samudra:['#2ec4ff','#3a7bff','#7affd9','#8b5cff'],senja:['#ff6b6b','#ffb347','#ff5fa2','#a855f7'],mint:['#34d399','#a3e635','#22d3ee','#60a5fa'],mono:['#ffffff','#9ca3af','#d1d5db','#6b7280']};
+ const PRESETS={Seimbang:{blur:50,clear:70,bend:55,shine:70,sat:50,shadow:40,round:0,auroraAmt:80},Jernih:{blur:25,clear:90,bend:80,shine:85,sat:40,shadow:30,round:40,auroraAmt:90},Frosted:{blur:85,clear:45,bend:25,shine:55,sat:60,shadow:45,round:30,auroraAmt:70},Tajam:{blur:50,clear:70,bend:95,shine:100,sat:75,shadow:60,round:50,auroraAmt:100},Halus:{blur:40,clear:80,bend:35,shine:40,sat:30,shadow:20,round:0,auroraAmt:50}};
+ const DEFAULT={enabled:true,refract:true,aurora:true,blur:50,clear:70,bend:55,shine:70,sat:50,shadow:40,round:0,auroraAmt:80,palette:'pelangi',targets:{bars:true,cards:true,controls:true,popups:true}};
+ const KEYS=Object.keys(PRESETS.Seimbang),status=document.getElementById('lgxStatus');
+ let state={...DEFAULT,targets:{...DEFAULT.targets}};
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state={...state,...saved,targets:{...DEFAULT.targets,...saved.targets}}}catch(e){}
+ const setStatus=t=>{if(status)status.textContent=t};
+ const clamp=n=>Math.max(0,Math.min(100,Math.round(Number(n)||0)));
+ function apply(save=true){
+  root.classList.toggle('lgx-glass-on',!!state.enabled);
+  root.classList.toggle('lgx-aurora-on',!!state.enabled&&!!state.aurora);
+  root.classList.toggle('lgx-bars-off',!state.targets.bars);
+  root.classList.toggle('lgx-cards-off',!state.targets.cards);
+  root.classList.toggle('lgx-controls-off',!state.targets.controls);
+  root.classList.toggle('lgx-popups-off',!state.targets.popups);
+  root.style.setProperty('--lgx-blur',(state.blur*.32).toFixed(1)+'px');
+  root.style.setProperty('--lgx-clear',(0.12+(100-state.clear)*.0068).toFixed(3));
+  root.style.setProperty('--lgx-bend',state.bend/100);
+  root.style.setProperty('--lgx-shine',state.shine/100);
+  root.style.setProperty('--lgx-sat',(100+state.sat*1.6)+'%');
+  root.style.setProperty('--lgx-shadow',state.shadow/100);
+  root.style.setProperty('--lgx-radius',state.round===0?'':(6+state.round*.3)+'px');
+  root.style.setProperty('--lgx-aurora',(state.auroraAmt/100).toFixed(2));
+  const c=PALETTES[state.palette]||PALETTES.pelangi;
+  root.style.setProperty('--lgx-palette-1',c[0]);root.style.setProperty('--lgx-palette-2',c[1]);root.style.setProperty('--lgx-palette-3',c[2]);root.style.setProperty('--lgx-palette-4',c[3]);
+  if(state.round===0)root.style.removeProperty('--lgx-radius');
+  KEYS.forEach(k=>{const el=box.querySelector('[data-lgx-key="'+k+'"]'),out=box.querySelector('[data-lgx-value="'+k+'"]');if(el)el.value=state[k];if(out)out.textContent=k==='round'&&state[k]===0?'Asli':state[k]+'%';});
+  box.querySelector('#lgxAurora').checked=!!state.aurora;box.querySelector('#lgxRefract').checked=!!state.refract;
+  box.querySelectorAll('[data-lgx-target]').forEach(el=>el.checked=!!state.targets[el.dataset.lgxTarget]);
+  box.querySelectorAll('[data-lgx-palette]').forEach(el=>el.classList.toggle('on',el.dataset.lgxPalette===state.palette));
+  box.querySelectorAll('[data-lgx-preset]').forEach(el=>{const p=PRESETS[el.dataset.lgxPreset];el.classList.toggle('on',KEYS.every(k=>state[k]===p[k]));});
+  if(save){try{localStorage.setItem(KEY,JSON.stringify(state));setStatus('Disimpan pada peranti ini · digunakan pada laptop dan telefon.')}catch(e){setStatus('Tetapan aktif sementara; storan pelayar tidak tersedia.')}}
+ }
+ box.querySelectorAll('[data-lgx-key]').forEach(el=>el.addEventListener('input',()=>{state[el.dataset.lgxKey]=clamp(el.value);apply()}));
+ box.querySelectorAll('[data-lgx-preset]').forEach(el=>el.addEventListener('click',()=>{state={...state,...PRESETS[el.dataset.lgxPreset]};apply()}));
+ box.querySelectorAll('[data-lgx-palette]').forEach(el=>el.addEventListener('click',()=>{state.palette=el.dataset.lgxPalette;apply()}));
+ box.querySelector('#lgxAurora').addEventListener('change',e=>{state.aurora=e.target.checked;apply()});
+ box.querySelector('#lgxRefract').addEventListener('change',e=>{state.refract=e.target.checked;apply()});
+ box.querySelectorAll('[data-lgx-target]').forEach(el=>el.addEventListener('change',()=>{state.targets[el.dataset.lgxTarget]=el.checked;apply()}));
+ box.querySelector('#lgxReset').addEventListener('click',()=>{state={...DEFAULT,targets:{...DEFAULT.targets}};apply();});
+ apply(false);
+})();
 </script>
 </body></html>
