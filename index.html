@@ -708,8 +708,15 @@ nav.tabs.glass>button.active{border-radius:999px!important;overflow:hidden!impor
       <button type="button" data-lgx-palette="senja" aria-label="Senja" title="Senja"></button>
       <button type="button" data-lgx-palette="mint" aria-label="Mint" title="Mint"></button>
       <button type="button" data-lgx-palette="mono" aria-label="Monokrom" title="Monokrom"></button>
+    </div>
+    <div class="lgx-custom-colours" id="lgxCustomColours" hidden>
+      <label>Warna 1 <input type="color" data-lgx-colour="0" value="#ff78b4"></label>
+      <label>Warna 2 <input type="color" data-lgx-colour="1" value="#ffc85a"></label>
+      <label>Warna 3 <input type="color" data-lgx-colour="2" value="#46c8ff"></label>
+      <label>Warna 4 <input type="color" data-lgx-colour="3" value="#9678ff"></label>
     </div></div>
     <div class="lgx-switches">
+      <label><input type="checkbox" id="lgxEnabled" checked><span><strong>Aktifkan Liquid Glass</strong><small class="small">Gunakan efek pada semua bahagian yang dipilih</small></span></label>
       <label><input type="checkbox" id="lgxAurora" checked><span><strong>Warna aurora</strong><small class="small">Latar warna lembut di belakang dashboard</small></span></label>
       <label><input type="checkbox" id="lgxRefract" checked><span><strong>Bias pembiasan</strong><small class="small">Tambah kilauan bias pada permukaan kaca</small></span></label>
     </div>
@@ -2166,14 +2173,14 @@ const restoreButton=document.getElementById('adRecoveryRestore');if(restoreButto
 :root.lgx-glass-on .btn,:root.lgx-glass-on .field,:root.lgx-glass-on input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),:root.lgx-glass-on select,:root.lgx-glass-on textarea{
  -webkit-backdrop-filter:blur(calc(var(--lgx-blur)*.72)) saturate(var(--lgx-sat))!important;backdrop-filter:blur(calc(var(--lgx-blur)*.72)) saturate(var(--lgx-sat))!important;
 }
-:root.lgx-glass-on .hero,:root.lgx-glass-on .card,:root.lgx-glass-on .item,:root.lgx-glass-on .tabs.glass,:root.lgx-glass-on .glass-card,:root.lgx-glass-on .dialog,:root.lgx-glass-on .personalisation-section,:root.lgx-glass-on .calendar-day,:root.lgx-glass-on .chart-card,:root.lgx-glass-on .btn,:root.lgx-glass-on .field,:root.lgx-glass-on select,:root.lgx-glass-on textarea{
+:root.lgx-glass-on.lgx-round-custom .hero,:root.lgx-glass-on.lgx-round-custom .card,:root.lgx-glass-on.lgx-round-custom .item,:root.lgx-glass-on.lgx-round-custom .tabs.glass,:root.lgx-glass-on.lgx-round-custom .tabs.glass>button,:root.lgx-glass-on.lgx-round-custom .glass-card,:root.lgx-glass-on.lgx-round-custom .dialog,:root.lgx-glass-on.lgx-round-custom .personalisation-section,:root.lgx-glass-on.lgx-round-custom .calendar-day,:root.lgx-glass-on.lgx-round-custom .chart-card,:root.lgx-glass-on.lgx-round-custom .btn,:root.lgx-glass-on.lgx-round-custom .field,:root.lgx-glass-on.lgx-round-custom select,:root.lgx-glass-on.lgx-round-custom textarea{
  border-radius:var(--lgx-radius)!important;
 }
 :root.lgx-glass-on .hero,:root.lgx-glass-on .card,:root.lgx-glass-on .item,:root.lgx-glass-on .tabs.glass,:root.lgx-glass-on .glass-card,:root.lgx-glass-on .dialog,:root.lgx-glass-on .personalisation-section,:root.lgx-glass-on .calendar-day,:root.lgx-glass-on .chart-card{
  background-image:linear-gradient(135deg,rgba(255,255,255,calc(var(--lgx-shine)*.34)),transparent 44%,rgba(255,255,255,calc(var(--lgx-shine)*.16)))!important;
 }
 :root.lgx-glass-on .tabs.glass,:root.lgx-glass-on .glass-card,:root.lgx-glass-on .dialog,:root.lgx-glass-on .personalisation-dialog{background-color:rgba(255,255,255,var(--lgx-clear))!important}
-:root.lgx-aurora-on body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--lgx-aurora);background:radial-gradient(45% 40% at 12% 12%,rgba(255,120,180,.34),transparent),radial-gradient(40% 40% at 88% 18%,rgba(70,200,255,.3),transparent),radial-gradient(50% 45% at 82% 88%,rgba(150,120,255,.3),transparent),radial-gradient(45% 45% at 14% 86%,rgba(255,200,90,.3),transparent)}
+:root.lgx-aurora-on body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--lgx-aurora);background:radial-gradient(45% 40% at 12% 12%,color-mix(in srgb,var(--lgx-palette-1) 42%,transparent),transparent),radial-gradient(40% 40% at 88% 18%,color-mix(in srgb,var(--lgx-palette-2) 38%,transparent),transparent),radial-gradient(50% 45% at 82% 88%,color-mix(in srgb,var(--lgx-palette-3) 40%,transparent),transparent),radial-gradient(45% 45% at 14% 86%,color-mix(in srgb,var(--lgx-palette-4) 40%,transparent),transparent)}
 :root.lgx-glass-on.dk .hero,:root.lgx-glass-on.dk .card,:root.lgx-glass-on.dk .item,:root.lgx-glass-on.dk .tabs.glass,:root.lgx-glass-on.dk .glass-card,:root.lgx-glass-on.dk .dialog,:root.lgx-glass-on.dk .personalisation-section,:root.lgx-glass-on.dk .calendar-day,:root.lgx-glass-on.dk .chart-card{background-color:rgba(18,29,48,var(--lgx-clear))!important}
 </style>
 <script id="adam-liquid-glass-studio-js">
@@ -2181,7 +2188,7 @@ const restoreButton=document.getElementById('adRecoveryRestore');if(restoreButto
  const root=document.documentElement,box=document.getElementById('liquidGlassStudio');
  if(!box||box.dataset.ready)return;box.dataset.ready='1';
  const KEY='adam-liquid-glass-studio-v1';
- const PALETTES={pelangi:['#ff78b4','#ffc85a','#46c8ff','#9678ff'],samudra:['#2ec4ff','#3a7bff','#7affd9','#8b5cff'],senja:['#ff6b6b','#ffb347','#ff5fa2','#a855f7'],mint:['#34d399','#a3e635','#22d3ee','#60a5fa'],mono:['#ffffff','#9ca3af','#d1d5db','#6b7280']};
+ const PALETTES={pelangi:['#ff78b4','#ffc85a','#46c8ff','#9678ff'],samudra:['#2ec4ff','#3a7bff','#7affd9','#8b5cff'],senja:['#ff6b6b','#ffb347','#ff5fa2','#a855f7'],mint:['#34d399','#a3e635','#22d3ee','#60a5fa'],mono:['#ffffff','#9ca3af','#d1d5db','#6b7280'],custom:['#ff78b4','#ffc85a','#46c8ff','#9678ff']};
  const PRESETS={Seimbang:{blur:50,clear:70,bend:55,shine:70,sat:50,shadow:40,round:0,auroraAmt:80},Jernih:{blur:25,clear:90,bend:80,shine:85,sat:40,shadow:30,round:40,auroraAmt:90},Frosted:{blur:85,clear:45,bend:25,shine:55,sat:60,shadow:45,round:30,auroraAmt:70},Tajam:{blur:50,clear:70,bend:95,shine:100,sat:75,shadow:60,round:50,auroraAmt:100},Halus:{blur:40,clear:80,bend:35,shine:40,sat:30,shadow:20,round:0,auroraAmt:50}};
  const DEFAULT={enabled:true,refract:true,aurora:true,blur:50,clear:70,bend:55,shine:70,sat:50,shadow:40,round:0,auroraAmt:80,palette:'pelangi',targets:{bars:true,cards:true,controls:true,popups:true}};
  const KEYS=Object.keys(PRESETS.Seimbang),status=document.getElementById('lgxStatus');
@@ -2191,6 +2198,7 @@ const restoreButton=document.getElementById('adRecoveryRestore');if(restoreButto
  const clamp=n=>Math.max(0,Math.min(100,Math.round(Number(n)||0)));
  function apply(save=true){
   root.classList.toggle('lgx-glass-on',!!state.enabled);
+  root.classList.toggle('lgx-round-custom',!!state.round);
   root.classList.toggle('lgx-aurora-on',!!state.enabled&&!!state.aurora);
   root.classList.toggle('lgx-bars-off',!state.targets.bars);
   root.classList.toggle('lgx-cards-off',!state.targets.cards);
@@ -2205,9 +2213,12 @@ const restoreButton=document.getElementById('adRecoveryRestore');if(restoreButto
   root.style.setProperty('--lgx-radius',state.round===0?'':(6+state.round*.3)+'px');
   root.style.setProperty('--lgx-aurora',(state.auroraAmt/100).toFixed(2));
   const c=PALETTES[state.palette]||PALETTES.pelangi;
+  const customBox=box.querySelector('#lgxCustomColours');if(customBox)customBox.hidden=state.palette!=='custom';
+  box.querySelectorAll('[data-lgx-colour]').forEach(el=>el.value=PALETTES.custom[Number(el.dataset.lgxColour)]);
   root.style.setProperty('--lgx-palette-1',c[0]);root.style.setProperty('--lgx-palette-2',c[1]);root.style.setProperty('--lgx-palette-3',c[2]);root.style.setProperty('--lgx-palette-4',c[3]);
   if(state.round===0)root.style.removeProperty('--lgx-radius');
   KEYS.forEach(k=>{const el=box.querySelector('[data-lgx-key="'+k+'"]'),out=box.querySelector('[data-lgx-value="'+k+'"]');if(el)el.value=state[k];if(out)out.textContent=k==='round'&&state[k]===0?'Asli':state[k]+'%';});
+  box.querySelector('#lgxEnabled').checked=!!state.enabled;
   box.querySelector('#lgxAurora').checked=!!state.aurora;box.querySelector('#lgxRefract').checked=!!state.refract;
   box.querySelectorAll('[data-lgx-target]').forEach(el=>el.checked=!!state.targets[el.dataset.lgxTarget]);
   box.querySelectorAll('[data-lgx-palette]').forEach(el=>el.classList.toggle('on',el.dataset.lgxPalette===state.palette));
@@ -2217,6 +2228,8 @@ const restoreButton=document.getElementById('adRecoveryRestore');if(restoreButto
  box.querySelectorAll('[data-lgx-key]').forEach(el=>el.addEventListener('input',()=>{state[el.dataset.lgxKey]=clamp(el.value);apply()}));
  box.querySelectorAll('[data-lgx-preset]').forEach(el=>el.addEventListener('click',()=>{state={...state,...PRESETS[el.dataset.lgxPreset]};apply()}));
  box.querySelectorAll('[data-lgx-palette]').forEach(el=>el.addEventListener('click',()=>{state.palette=el.dataset.lgxPalette;apply()}));
+ box.querySelector('#lgxEnabled').addEventListener('change',e=>{state.enabled=e.target.checked;apply()});
+ box.querySelectorAll('[data-lgx-colour]').forEach(el=>el.addEventListener('input',()=>{state.palette='custom';PALETTES.custom[Number(el.dataset.lgxColour)]=el.value;apply()}));
  box.querySelector('#lgxAurora').addEventListener('change',e=>{state.aurora=e.target.checked;apply()});
  box.querySelector('#lgxRefract').addEventListener('change',e=>{state.refract=e.target.checked;apply()});
  box.querySelectorAll('[data-lgx-target]').forEach(el=>el.addEventListener('change',()=>{state.targets[el.dataset.lgxTarget]=el.checked;apply()}));
